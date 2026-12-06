@@ -1,37 +1,61 @@
 <!DOCTYPE html>
-<html lang="en">
+<!-- Modernización de la calculadora: HTML semántico + accesibilidad -->
+<html lang="es">
 <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content-="width=device-width, initial-scale=1.0"/>
-    <title>Calculator</title>
-    <link rel="stylesheet" href="styles.css"/>
+    <!-- Corregido: el original tenía "content-" (con guion) y el viewport no funcionaba en móviles -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calculadora</title>
+    <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-    <div id="calculator">
-        <input id="display" readonly>
-        <div id="keys">
-            <button onclick="clearDisplay()" class="operator-btn">AC</button>
-            <button onclick="delLast()" class="operator-btn">DEL</button>
-            <button onclick="appendToDisplay('%')" class="operator-btn">%</button>
-            <button onclick="appendToDisplay('/')" class="operator-btn">/</button>
-            <button onclick="appendToDisplay('7')">7</button>
-            <button onclick="appendToDisplay('8')">8</button>
-            <button onclick="appendToDisplay('9')">9</button>
-            <button onclick="appendToDisplay('*')" class="operator-btn">*</button>
-            <button onclick="appendToDisplay('4')">4</button>
-            <button onclick="appendToDisplay('5')">5</button>
-            <button onclick="appendToDisplay('6')">6</button>
-            <button onclick="appendToDisplay('-')" class="operator-btn">-</button>
-            <button onclick="appendToDisplay('1')">1</button>
-            <button onclick="appendToDisplay('2')">2</button>
-            <button onclick="appendToDisplay('3')">3</button>
-            <button onclick="appendToDisplay('+')" class="operator-btn">+</button>
-            <button onclick="appendToDisplay('00')">00</button>
-            <button onclick="appendToDisplay('0')">0</button>
-            <button onclick="appendToDisplay('.')">.</button>
-            <button onclick="calculate()" class="operator-btn">=</button>
-        </div>
-    </div>
+    <header class="encabezado">
+        <h1>Calculadora</h1>
+    </header>
+
+    <main class="contenido">
+        <!-- Sección 1: calculadora -->
+        <section id="calculator" aria-label="Calculadora">
+            <input id="display" readonly aria-label="Pantalla de la calculadora" />
+            <!-- role="alert" anuncia el mensaje de error a lectores de pantalla -->
+            <p id="mensaje" role="alert" aria-live="assertive"></p>
+
+            <div id="keys">
+                <button type="button" class="operator-btn" data-accion="limpiar" aria-label="Borrar todo">AC</button>
+                <button type="button" class="operator-btn" data-accion="borrar" aria-label="Borrar último carácter">DEL</button>
+                <button type="button" class="operator-btn" data-valor="%" aria-label="Módulo (resto)">%</button>
+                <button type="button" class="operator-btn" data-valor="/" aria-label="Dividir">/</button>
+                <button type="button" data-valor="7">7</button>
+                <button type="button" data-valor="8">8</button>
+                <button type="button" data-valor="9">9</button>
+                <button type="button" class="operator-btn" data-valor="*" aria-label="Multiplicar">*</button>
+                <button type="button" data-valor="4">4</button>
+                <button type="button" data-valor="5">5</button>
+                <button type="button" data-valor="6">6</button>
+                <button type="button" class="operator-btn" data-valor="-" aria-label="Restar">-</button>
+                <button type="button" data-valor="1">1</button>
+                <button type="button" data-valor="2">2</button>
+                <button type="button" data-valor="3">3</button>
+                <button type="button" class="operator-btn" data-valor="+" aria-label="Sumar">+</button>
+                <button type="button" data-valor="00" aria-label="Doble cero">00</button>
+                <button type="button" data-valor="0">0</button>
+                <button type="button" data-valor="." aria-label="Punto decimal">.</button>
+                <button type="button" class="operator-btn" data-accion="calcular" aria-label="Calcular resultado">=</button>
+            </div>
+        </section>
+
+        <!-- Sección 2: historial de operaciones (se guarda en localStorage) -->
+        <section id="historial" aria-labelledby="titulo-historial">
+            <h2 id="titulo-historial">Historial</h2>
+            <ul id="lista-historial" aria-live="polite"></ul>
+            <button type="button" id="borrar-historial" class="btn-secundario">Borrar historial</button>
+        </section>
+    </main>
+
+    <footer class="pie">
+        <p>Actividad 2 · Diseño Web II · Proyecto base: Calculator (angelagarwal2)</p>
+    </footer>
+
     <script src="script.js"></script>
 </body>
 </html>

@@ -1,61 +1,189 @@
+/* ==========================================================
+   MEJORA CSS 1: variables CSS (esquema de colores unificado)
+   Los valores son los mismos colores del proyecto original.
+   ========================================================== */
+:root{
+    --fondo-pagina: hsl(0, 0%, 95%);
+    --fondo-calculadora: hsl(0, 0%, 15%);
+    --fondo-pantalla: hsl(0, 0%, 20%);
+    --tecla: hsl(0, 0%, 30%);
+    --tecla-hover: hsl(0, 0%, 40%);
+    --tecla-active: hsl(0, 0%, 50%);
+    --acento: hsl(35, 100%, 55%);
+    --acento-hover: hsl(35, 100%, 65%);
+    --acento-active: hsl(35, 100%, 75%);
+    --texto-claro: white;
+    --texto-oscuro: hsl(0, 0%, 10%);   /* texto sobre el naranja: mejor contraste */
+    --error: hsl(5, 90%, 70%);
+    --texto-pagina: hsl(0, 0%, 15%);
+    --radio: 15px;
+    --duracion: 0.2s;
+}
+
+*, *::before, *::after{
+    box-sizing: border-box;
+}
+
 body{
-    margin:0;
-    display:flex;
-    justify-content: center;
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: var(--fondo-pagina);
+    color: var(--texto-pagina);
+}
+
+.encabezado{
+    text-align: center;
+    padding: 20px 10px 0;
+}
+
+.encabezado h1{
+    margin: 0;
+    font-size: 1.5rem;
+}
+
+.contenido{
+    flex: 1;
+    display: flex;
+    flex-direction: column;   /* en móvil: calculadora arriba, historial abajo */
     align-items: center;
-    height:100vh;
-    background-color: hsl(0, 0%, 95%);
+    gap: 20px;
+    padding: 20px;
 }
 
 #calculator{
-    font-family: Arial, Helvetica, sans-serif;
-    background-color: hsl(0, 0%, 15%);
-    border-radius: 15px;
+    width: 100%;
     max-width: 500px;
+    background-color: var(--fondo-calculadora);
+    border-radius: var(--radio);
     overflow: hidden;
 }
 
 #display{
-    width:100%;
+    width: 100%;
     padding: 20px;
-    font-size: 5rem;
+    font-size: clamp(2rem, 9vw, 5rem);   /* se adapta al ancho de pantalla */
     text-align: left;
-    border:none;
-    background-color: hsl(0, 0%, 20%);
-    color:white;
+    border: none;
+    background-color: var(--fondo-pantalla);
+    color: var(--texto-claro);
+}
+
+#mensaje{
+    margin: 0;
+    padding: 8px 20px;
+    min-height: 2rem;
+    color: var(--error);
+    font-size: 1rem;
 }
 
 #keys{
-    display:grid;
-    grid-template-columns: repeat(4,1fr);
-    gap:10px;
-    padding:25px
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    padding: 0 25px 25px;
 }
 
 button{
-    width:100px;
-    height:80px;
+    width: 100%;                          /* antes: 100px fijos (se salían en móvil) */
+    height: clamp(56px, 13vw, 80px);
     border-radius: 50px;
-    border:none;
-    background-color: hsl(0, 0%, 30%);
-    color:white;
-    font-size: 2rem;
+    border: none;
+    background-color: var(--tecla);
+    color: var(--texto-claro);
+    font-size: clamp(1.25rem, 5vw, 2rem);
     font-weight: bold;
     cursor: pointer;
+    /* MEJORA CSS 2: transiciones suaves */
+    transition: background-color var(--duracion) ease, transform 0.1s ease;
 }
 
-button:hover{
-    background-color: hsl(0, 0%, 40%);
-}
-button:active{
-    background-color: hsl(0, 0%, 50%);
-}
+button:hover{ background-color: var(--tecla-hover); }
+button:active{ background-color: var(--tecla-active); transform: scale(0.96); }
+
 .operator-btn{
-    background-color: hsl(35, 100%, 55%);
+    background-color: var(--acento);
+    color: var(--texto-oscuro);
 }
-.operator-btn:hover{
-    background-color: hsl(35, 100%, 65%);
+.operator-btn:hover{ background-color: var(--acento-hover); }
+.operator-btn:active{ background-color: var(--acento-active); }
+
+/* Foco visible para quien navega con teclado */
+button:focus-visible{
+    outline: 3px solid var(--texto-claro);
+    outline-offset: 2px;
 }
-.operator-btn:active{
-    background-color: hsl(35, 100%, 75%);
+
+/* ---------- Historial ---------- */
+#historial{
+    width: 100%;
+    max-width: 500px;
+    background-color: var(--fondo-calculadora);
+    color: var(--texto-claro);
+    border-radius: var(--radio);
+    padding: 20px;
+}
+
+#historial h2{
+    margin: 0 0 10px;
+    font-size: 1.25rem;
+}
+
+#lista-historial{
+    list-style: none;
+    margin: 0 0 15px;
+    padding: 0;
+    max-height: 260px;
+    overflow-y: auto;
+}
+
+#lista-historial li{
+    padding: 8px 0;
+    border-bottom: 1px solid var(--tecla);
+    font-size: 1.1rem;
+    word-break: break-all;
+}
+
+#lista-historial li.vacio{
+    color: hsl(0, 0%, 70%);
+    border-bottom: none;
+}
+
+.btn-secundario{
+    height: 44px;
+    font-size: 1rem;
+}
+
+.btn-secundario:disabled{
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.pie{
+    text-align: center;
+    padding: 15px 10px;
+    font-size: 0.85rem;
+}
+
+/* ==========================================================
+   MEJORA CSS 3: diseño responsive (media query)
+   En pantallas anchas, calculadora e historial van lado a lado.
+   ========================================================== */
+@media (min-width: 900px){
+    .contenido{
+        flex-direction: row;
+        justify-content: center;
+        align-items: flex-start;
+    }
+    #historial{
+        width: 320px;
+    }
+}
+
+/* Respeta a quien desactiva las animaciones en su sistema */
+@media (prefers-reduced-motion: reduce){
+    button{ transition: none; }
+    button:active{ transform: none; }
 }
